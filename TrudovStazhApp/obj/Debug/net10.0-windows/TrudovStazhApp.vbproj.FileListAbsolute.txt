@@ -12,3 +12,9 @@ C:\Users\g_piskova\VBTest\TrudovStazhApp\obj\Debug\net10.0-windows\refint\Trudov
 C:\Users\g_piskova\VBTest\TrudovStazhApp\obj\Debug\net10.0-windows\TrudovStazhApp.pdb
 C:\Users\g_piskova\VBTest\TrudovStazhApp\obj\Debug\net10.0-windows\TrudovStazhApp.genruntimeconfig.cache
 C:\Users\g_piskova\VBTest\TrudovStazhApp\obj\Debug\net10.0-windows\ref\TrudovStazhApp.dll
+C:\Users\g_piskova\VBTest\TrudovStazhApp\obj\Debug\net10.0-windows\TrudovStazhApp.sourcelink.json
+C:\Users\g_piskova\VBTest\artifacts\build\TrudovStazhApp.exe
+C:\Users\g_piskova\VBTest\artifacts\build\TrudovStazhApp.deps.json
+C:\Users\g_piskova\VBTest\artifacts\build\TrudovStazhApp.runtimeconfig.json
+C:\Users\g_piskova\VBTest\artifacts\build\TrudovStazhApp.dll
+C:\Users\g_piskova\VBTest\artifacts\build\TrudovStazhApp.pdb

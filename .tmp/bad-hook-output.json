@@ -1,0 +1,1 @@
+﻿{"hookSpecificOutput":{"hookEventName":"Stop","reason":"If you give work history results for periods, restate each one as: \u003cperiod\u003e - \u003cyears\u003e/\u003cmonths\u003e/\u003cdays\u003e.","decision":"block"},"systemMessage":"Work history output format check failed."}

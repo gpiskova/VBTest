@@ -20,8 +20,18 @@
 			MessageBox.Show("Крайната дата трябва да е след началната!", "Грешка", MessageBoxButtons.OK, MessageBoxIcon.Error)
 			Return
 		End If
+
+		For Each existingPeriod In periods
+			If PeriodsOverlap(existingPeriod, New Period(startD, endD)) Then
+				MessageBox.Show("Този период се припокрива или дублира вече добавен период. Моля, изберете други дати.", "Грешка", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+				Return
+			End If
+		Next
+
 		periods.Add(New Period(startD, endD))
-		listPeriods.Items.Add(periods.Last())
+		Dim addedPeriod As Period = periods.Last()
+		Dim periodTenure As TenureResult = WorkTenureCalculator.CalculatePeriodTenure(addedPeriod.StartDate, addedPeriod.EndDate)
+		listPeriods.Items.Add($"{addedPeriod} - {WorkTenureCalculator.FormatTenure(periodTenure)}")
 	End Sub
 
 
@@ -30,27 +40,19 @@
 			MessageBox.Show("Добавете поне един период!", "Грешка", MessageBoxButtons.OK, MessageBoxIcon.Warning)
 			Return
 		End If
-		Dim totalWorkDays As Integer = 0
+
+		Dim periodResults As New List(Of TenureResult)()
+
 		For Each p In periods
-			totalWorkDays += CountWorkDays(p.StartDate, p.EndDate)
+			periodResults.Add(WorkTenureCalculator.CalculatePeriodTenure(p.StartDate, p.EndDate))
 		Next
-		Dim years As Integer = totalWorkDays \ (21 * 12)
-		Dim months As Integer = (totalWorkDays Mod (21 * 12)) \ 21
-		Dim days As Integer = (totalWorkDays Mod (21 * 12)) Mod 21
-		txtResult.Text = $"{years} г., {months} мес., {days} дни"
+
+		Dim totalResult As TenureResult = WorkTenureCalculator.SumTenure(periodResults)
+		txtResult.Text = WorkTenureCalculator.FormatTenureWords(totalResult)
 	End Sub
 
-	' Изчислява броя работни дни между две дати (вкл.), като работни са понеделник-петък, празниците се броят за работни
-	Private Function CountWorkDays(startD As Date, endD As Date) As Integer
-		Dim count As Integer = 0
-		Dim d As Date = startD
-		While d <= endD
-			If d.DayOfWeek >= DayOfWeek.Monday AndAlso d.DayOfWeek <= DayOfWeek.Friday Then
-				count += 1
-			End If
-			d = d.AddDays(1)
-		End While
-		Return count
+	Private Function PeriodsOverlap(existingPeriod As Period, candidatePeriod As Period) As Boolean
+		Return candidatePeriod.StartDate <= existingPeriod.EndDate AndAlso candidatePeriod.EndDate >= existingPeriod.StartDate
 	End Function
 
 	Private Sub btnDelete_Click(sender As Object, e As EventArgs) Handles btnDelete.Click

@@ -1,0 +1,13 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "type": "command",
+        "windows": {
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .github/hooks/validate-work-history-response.ps1"
+        },
+        "timeout": 10
+      }
+    ]
+  }
+}

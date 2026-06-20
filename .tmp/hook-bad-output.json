@@ -1,0 +1,1 @@
+﻿{"hookSpecificOutput":{"hookEventName":"Stop","reason":"Add a final total line as: \u003clabel\u003e - \u003cyears\u003e years, \u003cmonths\u003e months, \u003cdays\u003e days.","decision":"block"},"systemMessage":"Total output format check failed."}

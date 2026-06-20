@@ -1,0 +1,22 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "windows": {
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .github/hooks/inject-work-history-rules.ps1"
+        },
+        "timeout": 10
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "type": "command",
+        "windows": {
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .github/hooks/inject-work-history-rules.ps1"
+        },
+        "timeout": 10
+      }
+    ]
+  }
+}
