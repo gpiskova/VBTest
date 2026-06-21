@@ -15,7 +15,7 @@ Imports System.Reflection
 <Assembly: System.Reflection.AssemblyCompanyAttribute("TrudovStazhApp"),  _
  Assembly: System.Reflection.AssemblyConfigurationAttribute("Debug"),  _
  Assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0"),  _
- Assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+412d7655098ad14f9a56e05b18d90a13573ee3fa"),  _
+ Assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fd793665f42345c053f6ee1445e8bdbb3bc7b33f"),  _
  Assembly: System.Reflection.AssemblyProductAttribute("TrudovStazhApp"),  _
  Assembly: System.Reflection.AssemblyTitleAttribute("TrudovStazhApp"),  _
  Assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0"),  _

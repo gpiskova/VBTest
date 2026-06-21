@@ -67,4 +67,56 @@
 	Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 		txtResult.Text = ""
 	End Sub
+
+	Private Sub Form1_Resize(sender As Object, e As EventArgs) Handles MyBase.Resize
+		' Константи за отстъпите и размерите
+		Const leftMargin As Integer = 30
+		Const rightMargin As Integer = 20
+		Const spacing As Integer = 20
+		Const buttonWidth As Integer = 120
+		Const buttonHeight As Integer = 35
+		Const inputFieldHeight As Integer = 23
+
+		' Изчисляване на наличното място от ляво до дясното копче
+		Dim availableWidth As Integer = Me.ClientSize.Width - leftMargin - buttonWidth - rightMargin - spacing
+		If availableWidth < 200 Then availableWidth = 200
+
+		' Преразмеряне на входните полета за дати (ляво, горе - фиксирана височина, динамична ширина)
+		dateStart.Width = availableWidth
+		dateEnd.Width = availableWidth
+
+		' Списък с периоди - расте както хоризонтално, така и вертикално
+		Dim listTop As Integer = dateEnd.Top + dateEnd.Height + spacing
+		Dim listHeight As Integer = Me.ClientSize.Height - listTop - inputFieldHeight - spacing - buttonHeight - spacing - rightMargin
+
+		If listHeight < 100 Then listHeight = 100
+
+		listPeriods.Width = availableWidth
+		listPeriods.Top = listTop
+		listPeriods.Height = listHeight
+
+		' Преразмеряне на полето за резултат (дясна част - растягане хоризонтално)
+		Dim resultTop As Integer = listTop + listHeight + spacing
+		txtResult.Width = availableWidth
+		txtResult.Top = resultTop
+
+		' Етикет за резултат - преместване съответно
+		labelResult.Top = resultTop - inputFieldHeight - 5
+
+		' Преместване на дясните бутони (btnAdd в горе дясно, btnDelete в долу дясно)
+		Dim rightButtonX As Integer = Me.ClientSize.Width - buttonWidth - rightMargin
+
+		btnAdd.Left = rightButtonX
+		btnAdd.Top = dateEnd.Top + dateEnd.Height + spacing
+		btnAdd.Width = buttonWidth
+		btnAdd.Height = buttonHeight
+
+		btnDelete.Left = rightButtonX
+		btnDelete.Top = resultTop + inputFieldHeight + spacing
+		btnDelete.Width = buttonWidth
+		btnDelete.Height = buttonHeight
+
+		' btnCalculate остава в долу ляво
+		btnCalculate.Top = resultTop + inputFieldHeight + spacing
+	End Sub
 End Class
