@@ -14,32 +14,24 @@ Public NotInheritable Class WorkTenureCalculator
     Private Sub New()
     End Sub
 
-    Public Shared Function CalculatePeriodTenure(startD As Date, endD As Date) As TenureResult
-        Dim periodEndExclusive As Date = endD.AddDays(1)
-        Dim cursor As Date = startD
+    Public Shared Function CalculatePeriodTenure(startD As Date, endD As Date, Optional workHoursPerDay As Integer = 8) As TenureResult
+        ' Преброй всички работни дни в периода
+        Dim totalWorkDays As Integer = CountWorkDays(startD, endD)
 
-        Dim years As Integer = 0
-        While cursor.AddYears(1) <= periodEndExclusive
-            years += 1
-            cursor = cursor.AddYears(1)
-        End While
-
-        Dim months As Integer = 0
-        While cursor.AddMonths(1) <= periodEndExclusive
-            months += 1
-            cursor = cursor.AddMonths(1)
-        End While
-
-        Dim remainingWorkDays As Integer = 0
-        If cursor < periodEndExclusive Then
-            remainingWorkDays = CountWorkDays(cursor, periodEndExclusive.AddDays(-1))
+        ' Редукция ако работното време < 4 часа
+        If workHoursPerDay > 0 AndAlso workHoursPerDay < 4 Then
+            Dim reducedDays As Double = (CDbl(totalWorkDays) / 8.0) * CDbl(workHoursPerDay)
+            totalWorkDays = CInt(Math.Round(reducedDays))
         End If
 
-        Dim extraMonthsFromDays As Integer = remainingWorkDays \ 21
-        Dim days As Integer = remainingWorkDays Mod 21
-        months += extraMonthsFromDays
+        ' Преобразувай редуцираните дни в години, месеци, дни
+        ' 1 година = 12 месеца, 1 месец = 21 работни дни
+        Dim years As Integer = totalWorkDays \ (21 * 12)
+        Dim remainingDays As Integer = totalWorkDays Mod (21 * 12)
+        Dim months As Integer = remainingDays \ 21
+        Dim days As Integer = remainingDays Mod 21
 
-        Return NormalizeTenure(years, months, days)
+        Return New TenureResult(years, months, days)
     End Function
 
     Public Shared Function SumTenure(results As IEnumerable(Of TenureResult)) As TenureResult
